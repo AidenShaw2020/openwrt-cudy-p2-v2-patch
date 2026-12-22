@@ -22,8 +22,33 @@ git clone https://github.com/AidenShaw2020/openwrt-cudy-p2-v2-patch.git openwrt-
 cd openwrt-p2-v2
 git checkout v25.12.5
 git am ../openwrt-cudy-p2-v2-patch/patches/cudy-p2-openwrt-25.12.5.patch
+cp ../openwrt-cudy-p2-v2-patch/records/r2/feeds.buildinfo feeds.conf
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 cp configs/cudy_p2_v2.seed .config
 make defconfig
 make -j$(nproc) V=s
+```
+
+## Release records
+
+After building, run `python3 ../openwrt-cudy-p2-v2-patch/capture_build.py bin/targets/TARGET/SUBTARGET` with the actual output directory. Review build-record.zip for credentials and private feed URLs before sharing. Freeze feed commits from revisions.txt when rebuilding. Keep the complete source trees, package downloads, local changes, scripts and license notices alongside the matching binaries. The record is metadata only. It cannot reconstruct previous releases.
+
+## Historical releases
+
+Binary downloads are paused. Build locally using the instructions above. For each
+historical version use the patch from the matching tag. Verify the patch digest
+from the repository root before applying it.
+
+- [First version](records/r1/) — the sysupgrade package database identifies
+  151 packages. This reconstruction has no original manifest checksum.
+  The original feed revisions are unconfirmed.
+- [Second version](records/r2/) — 177 packages. The reconstructed manifest
+  and the [OpenWrt 25.12.5 metadata](https://downloads.openwrt.org/releases/25.12.5/targets/mediatek/filogic/)
+  for feeds and version match the original SHA-256 values. The seed is a starting
+  configuration. It has not been verified as the original config.buildinfo.
+
+Both sysupgrade images identify OpenWrt r33051-f5dae5ece4. The TSV files list
+package names, versions, declared licenses and origins from lib/apk/db/installed.
+Blank fields mean missing declarations. This does not inventory the initramfs,
+prove a complete source match or authorize redistribution of vendor firmware.
