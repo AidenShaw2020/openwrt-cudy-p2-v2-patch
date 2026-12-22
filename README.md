@@ -26,9 +26,21 @@ cp ../openwrt-cudy-p2-v2-patch/records/r2/feeds.buildinfo feeds.conf
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 cp ../openwrt-cudy-p2-v2-patch/records/r2/config.buildinfo .config
+install -d files/usr/share/doc/cudy-p2-v2
+install -m 0644 ../openwrt-cudy-p2-v2-patch/notices/cudy-p2-v2/* files/usr/share/doc/cudy-p2-v2/
 make defconfig
 make -j$(nproc) V=s
 ```
+
+## Firmware notices
+
+The overlay above installs [two original notices and a six-file inventory](notices/cudy-p2-v2/)
+into the root filesystem. Keep them with the firmware. Compare against an
+unpacked root filesystem from its root directory using
+`sha256sum -c usr/share/doc/cudy-p2-v2/SHA256SUMS`. If files differ, check
+the actual versions and update the notices before distributing any image.
+Adding the notices changes the resulting image digest. The historical
+checksums under records are for the original downloads only.
 
 ## Release records
 

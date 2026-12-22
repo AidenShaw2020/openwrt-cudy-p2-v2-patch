@@ -1,0 +1,19 @@
+Cudy P2 v2, OpenWrt 25.12.5
+The six files in SHA256SUMS were checked against both historical
+sysupgrade root filesystems (r1 and r2) and linux-firmware 20260221.
+https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/WHENCE
+
+lib/firmware/inside-secure/eip197_minifw/{ifpp,ipue}.bin
+    LICENCE.inside-secure
+lib/firmware/mediatek/mt7981_{rom_patch,wa,wm,wo}.bin
+    LICENCE.mediatek
+
+The rom_patch, wa and wm files also match the mt76 firmware directory
+https://github.com/openwrt/mt76/tree/39c960c3ada558b4c2e7915772483d3731573d09/firmware
+
+Original notices
+https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/LICENCE.inside-secure
+https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/LICENCE.mediatek
+
+This inventory covers only those six files, excluding regulatory.db,
+other packages and separate boot components. Check each new build.
