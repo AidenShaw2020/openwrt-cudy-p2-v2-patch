@@ -34,7 +34,7 @@ make -j$(nproc) V=s
 
 ## Firmware notices
 
-The overlay above installs [two original notices and a six-file inventory](notices/cudy-p2-v2/)
+The overlay above installs [license texts and a seven-file firmware inventory](notices/cudy-p2-v2/)
 into the root filesystem. Keep them with the firmware. Compare against an
 unpacked root filesystem from its root directory using
 `sha256sum -c usr/share/doc/cudy-p2-v2/SHA256SUMS`. If files differ, check
@@ -63,5 +63,8 @@ from the repository root before applying it.
 
 Both sysupgrade images identify OpenWrt r33051-f5dae5ece4. The TSV files list
 package names, versions, declared licenses and origins from lib/apk/db/installed.
-Blank fields mean missing declarations. This does not inventory the initramfs,
-prove a complete source match or authorize redistribution of vendor firmware.
+The same four fields in each initramfs match its sysupgrade counterpart.
+Blank fields reflect the original package metadata. For eip197-mini-firmware,
+mt7981-wo-firmware and kmod-sprd-pcie see [additional evidence](notices/cudy-p2-v2/ORIGIN.txt).
+This comparison does not establish a complete source match or permission
+to redistribute all components.

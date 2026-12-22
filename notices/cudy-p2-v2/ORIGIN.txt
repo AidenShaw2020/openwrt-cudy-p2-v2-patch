@@ -1,6 +1,6 @@
 Cudy P2 v2, OpenWrt 25.12.5
-The six files in SHA256SUMS were checked against both historical
-sysupgrade root filesystems (r1 and r2) and linux-firmware 20260221.
+The first six files in SHA256SUMS match linux-firmware 20260221.
+All seven files match both historical sysupgrade and initramfs pairs.
 https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/WHENCE
 
 lib/firmware/inside-secure/eip197_minifw/{ifpp,ipue}.bin
@@ -15,5 +15,21 @@ Original notices
 https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/LICENCE.inside-secure
 https://gitlab.com/kernel-firmware/linux-firmware/-/blob/20260221/LICENCE.mediatek
 
-This inventory covers only those six files, excluding regulatory.db,
-other packages and separate boot components. Check each new build.
+lib/firmware/regulatory.db
+    LICENSE.wireless-regdb
+    https://sources.openwrt.org/wireless-regdb-2026.05.30.tar.xz
+    SHA256 8a27bfc081bafed8c24dd70fab0d96f098e5a0bfcd08d3da672595f225ab8993
+    https://github.com/openwrt/openwrt/tree/v25.12.5/package/firmware/wireless-regdb
+    Reproduced with 500-world-regd-5GHz.patch and db2fw.py.
+
+Separate kernel module (outside the firmware inventory)
+    lib/modules/6.12.94/sprd_pcie.ko
+    SHA256 72eda8c770c68cc446a3d0287101dcde0de2161b2d774ffb43fe1e99a80e5009
+    Both versions and both image types carry the same module. Its metadata
+    says GPL v2. See GPL-2.0 and the individual source headers. The
+    Linux-syscall-note applies only where specified. The module declaration
+    does not establish licensing for each source file. Review unmarked
+    sources and bundled patches separately before any distribution.
+    License texts from https://github.com/AidenShaw2020/openwrt-sprd-pcie/tree/1300c9f6ce30a4a8829ab6803a34b2e8e43ff560/LICENSES
+
+Check each new build, including other packages and boot components.
