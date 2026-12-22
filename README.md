@@ -46,6 +46,14 @@ checksums under records are for the original downloads only.
 
 After building, run `python3 ../openwrt-cudy-p2-v2-patch/capture_build.py bin/targets/TARGET/SUBTARGET` with the actual output directory. Review build-record.zip for credentials and private feed URLs before sharing. Freeze feed commits from revisions.txt when rebuilding. Keep the complete source trees, package downloads, local changes, scripts and license notices alongside the matching binaries. The record is metadata only. It cannot reconstruct previous releases.
 
+## Modem driver sources
+
+[Driver hashes](records/sprd-pcie.tsv) compare all 60 files under `package/kernel/sprd-pcie` after applying each historical patch with `git am` to OpenWrt v25.12.5. Paths omit the leading `package/`. Hash the committed bytes with `git show HEAD:package/kernel/sprd-pcie/src/sipa/sipa_debugfs.c | sha256sum` for example.
+
+- Upstream is [zekica at baf6771](https://github.com/zekica/openwrt-sprd-pcie/tree/baf67713fa782a3adff2afe7b75493114b8760cc). The [standalone fork](https://github.com/AidenShaw2020/openwrt-sprd-pcie/tree/1300c9f6ce30a4a8829ab6803a34b2e8e43ff560) is a separate comparison point.
+- [r1](https://github.com/AidenShaw2020/openwrt-cudy-p2-v2-patch/tree/99690ed95c2edf0e0becedb6059906c43bdfce7e) matches upstream in 45 files. [r2](https://github.com/AidenShaw2020/openwrt-cudy-p2-v2-patch/tree/5b4366ee8ea326db6a9fa98bb1d20ff3fb61e605) matches in 43. Counts include whitespace differences as changes.
+- Both patches match the standalone fork for `modem_ctrl.c` and `sipa_debugfs.c`. The two Cudy versions match each other in 53 files. Retain the exact versioned patch for each build. These comparisons do not prove a complete module rebuild or license coverage for unmarked files.
+
 ## Historical releases
 
 Binary downloads are paused. Build locally using the instructions above. For each
