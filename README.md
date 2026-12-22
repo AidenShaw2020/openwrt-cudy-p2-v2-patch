@@ -25,7 +25,7 @@ git am ../openwrt-cudy-p2-v2-patch/patches/cudy-p2-openwrt-25.12.5.patch
 cp ../openwrt-cudy-p2-v2-patch/records/r2/feeds.buildinfo feeds.conf
 ./scripts/feeds update -a
 ./scripts/feeds install -a
-cp configs/cudy_p2_v2.seed .config
+cp ../openwrt-cudy-p2-v2-patch/records/r2/config.buildinfo .config
 make defconfig
 make -j$(nproc) V=s
 ```
@@ -45,8 +45,9 @@ from the repository root before applying it.
   The original feed revisions are unconfirmed.
 - [Second version](records/r2/) — 177 packages. The reconstructed manifest
   and the [OpenWrt 25.12.5 metadata](https://downloads.openwrt.org/releases/25.12.5/targets/mediatek/filogic/)
-  for feeds and version match the original SHA-256 values. The seed is a starting
-  configuration. It has not been verified as the original config.buildinfo.
+  for feeds and version match the original SHA-256 values. The three device selection lines in config.buildinfo match the original
+  SHA-256 as well. This reduced configuration relies on the patched device
+  defaults and does not replace a full source archive.
 
 Both sysupgrade images identify OpenWrt r33051-f5dae5ece4. The TSV files list
 package names, versions, declared licenses and origins from lib/apk/db/installed.
